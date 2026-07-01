@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentbrutus"
+version = "0.1.0"
+description = "Pre-flight adversarial validation for autonomous agent plans. Every plan has a weakness. Brutus finds it."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Terence Ma" }]
+keywords = [
+    "agents", "validation", "adversarial", "pre-flight",
+    "ai-agents", "autonomous-agents", "testing", "resilience"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "pydantic>=2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "pydantic>=2.0",
+    "httpx>=0.24",
+]
+
+[project.scripts]
+brutus = "agentbrutus.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/terence-ma/agent-brutus"
+Repository = "https://github.com/terence-ma/agent-brutus"
+Issues = "https://github.com/terence-ma/agent-brutus/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentbrutus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
